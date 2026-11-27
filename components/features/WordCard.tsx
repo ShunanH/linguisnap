@@ -12,7 +12,7 @@ const getMorphemeColor = (type: Morpheme['type']) => {
   }
 };
 
-export default function WordCard({ word }: { word: WordAnalysis }) {
+export default function WordCard({ word, uiLang = 'zh' }: { word: WordAnalysis; uiLang?: 'zh' | 'en' }) {
   return (
 
     <Tooltip.Provider delayDuration={100}>
@@ -42,7 +42,7 @@ export default function WordCard({ word }: { word: WordAnalysis }) {
               className="z-[9999] animate-in fade-in zoom-in-95 duration-200"
             >
               <div className="w-72 p-4 bg-slate-900/95 backdrop-blur-md text-white text-sm rounded-2xl shadow-2xl border border-slate-700/50">
-                <p className="font-medium mb-3 opacity-60 text-[11px] uppercase tracking-widest border-b border-slate-700 pb-2">词源结构</p>
+                <p className="font-medium mb-3 opacity-60 text-[11px] uppercase tracking-widest border-b border-slate-700 pb-2">{uiLang === 'en' ? 'Morpheme structure' : '词源结构'}</p>
                 <div className="space-y-2.5">
                   {word.morphemeLogics?.map((item, idx) => (
                     <div key={idx} className="flex items-start gap-3 text-left">
@@ -74,7 +74,7 @@ export default function WordCard({ word }: { word: WordAnalysis }) {
               className="z-[9999] animate-in fade-in zoom-in-95 duration-200"
             >
               <div className="w-64 p-4 bg-white border border-slate-200 shadow-[0_12px_40px_rgb(0,0,0,0.12)] text-slate-800 text-sm rounded-2xl">
-                <p className="font-medium mb-3 text-slate-400 text-[11px] uppercase tracking-widest border-b border-slate-100 pb-2">语法解析</p>
+                <p className="font-medium mb-3 text-slate-400 text-[11px] uppercase tracking-widest border-b border-slate-100 pb-2">{uiLang === 'en' ? 'Grammar analysis' : '语法解析'}</p>
                 <div className="space-y-2.5">
                   {word.glossLogics?.map((item, idx) => (
                     <div key={idx} className="flex items-start gap-3 text-left">
